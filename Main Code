@@ -1,0 +1,116 @@
+import tkinter as tk
+
+class App(tk.Tk):
+
+
+  def __init__(self):
+    super().__init__()
+    self.title("Push-up Kiosk Project")
+    self.geometry("1280x700")
+
+
+    # Container to hold all screens
+    container = tk.Frame(self)
+    container.pack(fill="both", expand=True)
+    container.grid_rowconfigure(0, weight=1)
+    container.grid_columnconfigure(0, weight=1)
+
+
+    self.frames = {}
+
+
+    # Initialize both screens and stack them in the same grid spot
+    for F in (StartScreen, MenuScreen, LeaderboardScreen):
+      frame = F(parent=container, controller=self)
+      self.frames[F] = frame
+      frame.grid(row=0, column=0, sticky="nsew")
+
+
+    # Show the start screen first
+    self.show_frame(StartScreen)
+
+
+  def show_frame(self, page_class):
+    frame = self.frames[page_class]
+    frame.tkraise()
+
+
+class StartScreen(tk.Frame):
+
+
+  def __init__(self, parent, controller):
+    super().__init__(parent)
+
+
+    label = tk.Label(self, text="WELCOME TO PUSH-UP SPEED", font=("Varsity Regular", 50))
+    label.pack(pady=60)
+
+
+    start_btn = tk.Button(
+        self,
+        text="Start",
+        font=("Jersey M54", 20),
+        width=15,
+        command=lambda: controller.show_frame(MenuScreen),
+    )
+    start_btn.pack(pady=10)
+
+
+class MenuScreen(tk.Frame):
+
+
+  def __init__(self, parent, controller):
+    super().__init__(parent)
+
+
+    label = tk.Label(self, text="MAIN MENU", font=("Varsity Regular", 40))
+    label.pack(pady=30)
+
+
+    tk.Button(self, text="Timed", font = ("Jersey M54", 20), width=20).pack(pady=5)
+    tk.Button(self, text="Until Failure", font = ("Jersey M54", 20), width=20).pack(pady=5)
+   
+    lead_btn = tk.Button(
+      self,
+      text="Leaderboards",
+      font = ("Jersey M54", 20),
+      width=20,
+      command=lambda: controller.show_frame(LeaderboardScreen),
+    )
+    lead_btn.pack(pady=5)
+
+
+    back_btn = tk.Button(
+        self,
+        text="Back to Start",
+        font = ("Jersey M54", 10),
+        width=15,
+        command=lambda: controller.show_frame(StartScreen),
+    )
+    back_btn.pack(pady=20)
+
+
+class LeaderboardScreen(tk.Frame):
+
+
+  def __init__(self, parent, controller):
+    super().__init__(parent)
+
+
+    label = tk.Label(self, text="LEADERBOARDS", font=("Varsity Regular", 40))
+    label.pack(pady=30)
+
+
+    back_btn = tk.Button(
+        self,
+        text="Back to Main Menu",
+        font = ("Jersey M54", 10),
+        width=15,
+        command=lambda: controller.show_frame(MenuScreen),
+    )
+    back_btn.pack(pady=20)
+
+
+if __name__ == "__main__":
+  app = App()
+  app.mainloop()
